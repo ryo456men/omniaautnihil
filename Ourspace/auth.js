@@ -75,6 +75,11 @@ form.addEventListener("submit", async (event) => {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       currentUser = data.user;
+      const { error: profileError } = await supabase.from("profiles").upsert({
+        id: currentUser.id,
+        display_name: currentUser.user_metadata?.display_name || email.split("@")[0]
+      });
+      if (profileError) throw profileError;
       await loadPairingState();
     }
   } catch (error) {
