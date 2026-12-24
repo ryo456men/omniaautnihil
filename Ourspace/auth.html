@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090809">
+  <title>Enter Ourspace</title>
+  <link rel="stylesheet" href="./auth.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="wordmark" href="./index.html">our<span>.</span>space</a>
+    <section class="auth-card">
+      <p class="eyebrow">A WORLD THAT BELONGS TO YOU TWO</p>
+      <h1 id="heading">Your little universe<br><em>starts here.</em></h1>
+      <p class="intro" id="intro">Sign in, or create your account to make a space together.</p>
+
+      <div id="auth-panel">
+        <div class="tabs" role="tablist" aria-label="Account access">
+          <button class="tab active" id="signin-tab" type="button">Sign in</button>
+          <button class="tab" id="signup-tab" type="button">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label id="name-label" class="hidden" for="display-name">Your name</label>
+          <input id="display-name" class="hidden" type="text" autocomplete="name" maxlength="40" placeholder="What should we call you?">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+          <button class="primary" id="auth-submit" type="submit">Sign in</button>
+        </form>
+      </div>
+
+      <section id="pair-panel" class="hidden">
+        <div class="divider"></div>
+        <h2>Make it yours.</h2>
+        <p class="intro">Create a new space and invite your person, or join theirs with an invite code.</p>
+        <button class="primary" id="create-space" type="button">Create our space</button>
+        <div class="or">OR JOIN AN EXISTING SPACE</div>
+        <label for="invite-code">Invite code</label>
+        <input id="invite-code" type="text" maxlength="10" autocomplete="off" placeholder="Enter their code">
+        <button class="secondary" id="join-space" type="button">Join with code</button>
+      </section>
+
+      <section id="invite-panel" class="hidden">
+        <p class="intro">Your space is ready. Send this code to your partner so they can join.</p>
+        <div class="invite-code" id="invite-value"></div>
+        <button class="secondary" id="copy-code" type="button">Copy invite code</button>
+        <button class="primary" id="continue-home" type="button">Continue to Ourspace</button>
+      </section>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <button class="signout hidden" id="signout" type="button">Sign out</button>
+    </section>
+    <p class="footnote">Private by design. Just the two of you.</p>
+  </main>
+  <script type="module" src="./auth.js"></script>
+</body>
+</html>
