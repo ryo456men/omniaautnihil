@@ -1,342 +1,95 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Space</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090809">
+  <title>Ourspace</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
-
-    <header class="topbar">
-        <a class="logo" href="#">our<span>.</span>space</a>
-
-        <div class="top-actions">
-            <span class="online-dot"></span>
-            <span class="couple-label">R + M</span>
-        </div>
-    </header>
-
-    <main>
-
-        <section class="hero">
-            <div class="hero-glow"></div>
-            <div class="hero-content">
-                <p class="eyebrow">A WORLD THAT BELONGS TO US</p>
-                <h1>Somewhere,<br>it's always <em>us.</em></h1>
-                <p class="hero-description">
-                    Your memories, your conversations,
-                    your little universe.
-                </p>
-                <a href="#today" class="explore-link">
-                    Explore your space <span>?</span>
-                </a>
-            </div>
-            <div class="moon"></div>
-            <div class="hero-caption">EST. IN TWO HEARTS</div>
-        </section>
-
-        <section class="today-section" id="today">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">A MOMENT TO CONNECT</p>
-                    <h2>Today, together.</h2>
-                </div>
-                <span class="date-label">DAILY EDITION · 01</span>
-            </div>
-
-            <div class="question-card">
-                <div class="question-top">
-                    <span class="small-tag">? TODAY'S QUESTION</span>
-                    <span class="question-number">01 / 01</span>
-                </div>
-
-                <h3>
-                    What's one ordinary moment with me
-                    that you wish you could experience again?
-                </h3>
-
-                <p class="question-hint">
-                    No perfect answers. Just the two of you.
-                </p>
-
-                <textarea
-                    id="sharedAnswer"
-                    placeholder="Write your shared answer..."
-                ></textarea>
-
-                <div class="question-footer">
-                    <span id="saveMessage">A little memory in the making.</span>
-                    <button id="saveAnswer">Save our answer ?</button>
-                </div>
-            </div>
-        </section>
-
-        <section class="play-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">WHEN WORDS AREN'T ENOUGH</p>
-                    <h2>Make a little chaos.</h2>
-                </div>
-            </div>
-
-            <div class="activity-grid">
-
-                <a href="#" class="activity-card game-card">
-                    <span class="card-symbol">?</span>
-                    <span class="card-category">01 · PLAY</span>
-                    <h3>Play together</h3>
-                    <p>Questions, challenges and questionable decisions.</p>
-                    <span class="card-arrow">?</span>
-                </a>
-
-                <a href="#" class="activity-card diary-card">
-                    <span class="card-symbol">?</span>
-                    <span class="card-category">02 · WRITE</span>
-                    <h3>Leave a little note.</h3>
-                    <p>Some things deserve to be written down.</p>
-                    <span class="card-arrow">?</span>
-                </a>
-
-            </div>
-        </section>
-
-        
-<section class="memories-section">
-
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">PIECES OF YOUR STORY</p>
-            <h2>The memory vault.</h2>
-        </div>
-
-        <button id="addMemoryBtn" class="add-memory-btn">
-            + Add memory
-        </button>
+  <header class="topbar">
+    <a class="logo" href="./index.html">our<span>.</span>space</a>
+    <div class="top-actions">
+      <span class="online-dot" id="connection-dot" aria-label="Connection status"></span>
+      <span class="couple-label" id="couple-label">Our space</span>
+      <button class="signout" id="dashboard-signout" type="button">Sign out</button>
     </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <p class="eyebrow">A WORLD THAT BELONGS TO YOU TWO</p>
+        <h1>Somewhere,<br>it's always <em>us.</em></h1>
+        <p class="hero-description">Your memories, your conversations, your little universe.</p>
+        <a href="#today" class="explore-link">Explore your space <span>↓</span></a>
+      </div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="hero-caption">EST. IN TWO HEARTS</div>
+    </section>
 
-    <div class="memory-form" id="memoryForm" hidden>
+    <section class="today-section" id="today">
+      <div class="section-heading">
+        <div><p class="eyebrow">A MOMENT TO CONNECT</p><h2>Today, together.</h2></div>
+        <span class="date-label" id="today-date"></span>
+      </div>
+      <div class="question-card">
+        <div class="question-top"><span class="small-tag">TODAY'S QUESTION</span><span class="question-number">01 / 01</span></div>
+        <h3 id="question-prompt">What's one ordinary moment with me that you wish you could experience again?</h3>
+        <p class="question-hint">No perfect answers. Just the two of you.</p>
+        <label class="sr-only" for="sharedAnswer">Your answer</label>
+        <textarea id="sharedAnswer" maxlength="3000" placeholder="Write your answer..."></textarea>
+        <div class="question-footer">
+          <span id="saveMessage" role="status" aria-live="polite">Your answer is private to your shared space.</span>
+          <button id="saveAnswer" type="button">Save answer</button>
+        </div>
+        <div id="partner-answer" class="partner-answer" hidden></div>
+      </div>
+    </section>
+
+    <section class="play-section" id="play">
+      <div class="section-heading"><div><p class="eyebrow">WHEN WORDS AREN'T ENOUGH</p><h2>Make a little chaos.</h2></div></div>
+      <div class="activity-grid">
+        <article class="activity-card game-card"><span class="card-symbol">✦</span><span class="card-category">COMING LATER · PLAY</span><h3>Play together</h3><p>Questions, challenges and questionable decisions.</p></article>
+        <article class="activity-card diary-card"><span class="card-symbol">✎</span><span class="card-category">COMING LATER · WRITE</span><h3>Leave a little note.</h3><p>A shared diary is on its way. Some things deserve to be written down.</p></article>
+      </div>
+    </section>
+
+    <section class="memories-section" id="memories">
+      <div class="section-heading">
+        <div><p class="eyebrow">PIECES OF YOUR STORY</p><h2>The memory vault.</h2></div>
+        <button id="addMemoryBtn" class="add-memory-btn" type="button">+ Add memory</button>
+      </div>
+      <form class="memory-form" id="memoryForm" hidden>
         <h3>Keep this moment.</h3>
-
         <label for="memoryImage">Choose a photo</label>
-        <input type="file" id="memoryImage" accept="image/*">
-
+        <input type="file" id="memoryImage" accept="image/jpeg,image/png,image/webp,image/gif" required>
         <label for="memoryCaption">Give it a little caption</label>
-        <input
-            type="text"
-            id="memoryCaption"
-            placeholder="That day we..."
-            maxlength="100"
-        >
-
+        <input type="text" id="memoryCaption" placeholder="That day we..." maxlength="100" required>
         <label for="memoryDate">When was it?</label>
-        <input type="date" id="memoryDate">
+        <input type="date" id="memoryDate" required>
+        <div class="form-actions"><button id="saveMemoryBtn" type="submit">Save memory</button><button id="cancelMemoryBtn" class="cancel-btn" type="button">Cancel</button></div>
+        <p id="memoryMessage" role="status" aria-live="polite"></p>
+      </form>
+      <div class="memory-grid" id="memoryGrid">
+        <div class="memory-empty" id="memoryEmpty"><span>✦</span><h3>Your story starts here.</h3><p>Add a photo and give that moment a place to live.</p></div>
+      </div>
+    </section>
+  </main>
 
-        <div class="form-actions">
-            <button id="saveMemoryBtn">Save memory</button>
-            <button id="cancelMemoryBtn" class="cancel-btn">Cancel</button>
-        </div>
-
-        <p id="memoryMessage"></p>
-    </div>
-
-    <div class="memory-grid" id="memoryGrid">
-
-        <div class="memory-empty" id="memoryEmpty">
-            <span>?</span>
-            <h3>Your story starts here.</h3>
-            <p>Add a photo and give that moment a place to live.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<div class="memory-viewer" id="memoryViewer" hidden>
-    <button id="closeViewer" class="close-viewer">?</button>
+  <div class="memory-viewer" id="memoryViewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerCaption">
+    <button id="closeViewer" class="close-viewer" type="button" aria-label="Close memory">×</button>
     <img id="viewerImage" src="" alt="Selected memory">
-    <div class="viewer-details">
-        <h3 id="viewerCaption"></h3>
-        <p id="viewerDate"></p>
-    </div>
-</div>
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">PIECES OF YOUR STORY</p>
-                    <h2>Little moments.</h2>
-                </div>
-                <a href="#" class="view-link">View all ?</a>
-            </div>
+    <div class="viewer-details"><h3 id="viewerCaption"></h3><p id="viewerDate"></p></div>
+  </div>
 
-            <div class="memory-placeholder">
-                <div class="memory-art">
-                    <span>?</span>
-                </div>
-                <div class="memory-text">
-                    <h3>Your story starts here.</h3>
-                    <p>Save the photos, little moments and memories you want to keep.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <nav class="bottom-nav">
-        <a class="active" href="#"> <span>?</span> Home</a>
-        <a href="#"><span>?</span> Play</a>
-        <a href="#"><span>?</span> Diary</a>
-        <a href="#"><span>?</span> Memories</a>
-        <a href="#"><span>?</span> Us</a>
-    </nav>
-
-    <script>
-        const saveButton = document.getElementById("saveAnswer");
-        const answerBox = document.getElementById("sharedAnswer");
-        const saveMessage = document.getElementById("saveMessage");
-
-        saveButton.addEventListener("click", function () {
-            const answer = answerBox.value.trim();
-
-            if (answer === "") {
-                saveMessage.textContent = "Write something first.";
-                return;
-            }
-
-            saveMessage.textContent =
-                "Your answer is ready for the shared space.";
-
-            answerBox.value = answer;
-        });
-// MEMORY SCRAPBOOK
-
-const addMemoryBtn = document.getElementById("addMemoryBtn");
-const memoryForm = document.getElementById("memoryForm");
-const saveMemoryBtn = document.getElementById("saveMemoryBtn");
-const cancelMemoryBtn = document.getElementById("cancelMemoryBtn");
-
-const memoryImage = document.getElementById("memoryImage");
-const memoryCaption = document.getElementById("memoryCaption");
-const memoryDate = document.getElementById("memoryDate");
-
-const memoryGrid = document.getElementById("memoryGrid");
-const memoryEmpty = document.getElementById("memoryEmpty");
-const memoryMessage = document.getElementById("memoryMessage");
-
-const memoryViewer = document.getElementById("memoryViewer");
-const viewerImage = document.getElementById("viewerImage");
-const viewerCaption = document.getElementById("viewerCaption");
-const viewerDate = document.getElementById("viewerDate");
-const closeViewer = document.getElementById("closeViewer");
-
-const memories = [];
-
-addMemoryBtn.addEventListener("click", function () {
-    memoryForm.hidden = !memoryForm.hidden;
-});
-
-cancelMemoryBtn.addEventListener("click", function () {
-    memoryForm.hidden = true;
-    memoryMessage.textContent = "";
-});
-
-saveMemoryBtn.addEventListener("click", function () {
-
-    const file = memoryImage.files[0];
-    const caption = memoryCaption.value.trim();
-    const date = memoryDate.value;
-
-    if (!file) {
-        memoryMessage.textContent = "Choose a photo first.";
-        return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-        memoryMessage.textContent = "Please choose an image file.";
-        return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-        memoryMessage.textContent = "Choose an image smaller than 5MB.";
-        return;
-    }
-
-    if (!caption || !date) {
-        memoryMessage.textContent = "Add a caption and date.";
-        return;
-    }
-
-    const imageURL = URL.createObjectURL(file);
-
-    const memory = {
-        image: imageURL,
-        caption: caption,
-        date: date
-    };
-
-    memories.unshift(memory);
-
-    displayMemory(memory);
-
-    memoryForm.hidden = true;
-
-    memoryImage.value = "";
-    memoryCaption.value = "";
-    memoryDate.value = "";
-    memoryMessage.textContent = "";
-});
-
-function displayMemory(memory) {
-
-    memoryEmpty.hidden = true;
-
-    const card = document.createElement("article");
-    card.className = "memory-item";
-
-    const image = document.createElement("img");
-    image.src = memory.image;
-    image.alt = memory.caption;
-
-    const info = document.createElement("div");
-    info.className = "memory-info";
-
-    const title = document.createElement("h3");
-    title.textContent = memory.caption;
-
-    const date = document.createElement("p");
-    date.textContent = memory.date;
-
-    info.appendChild(title);
-    info.appendChild(date);
-
-    card.appendChild(image);
-    card.appendChild(info);
-
-    card.addEventListener("click", function () {
-        viewerImage.src = memory.image;
-        viewerCaption.textContent = memory.caption;
-        viewerDate.textContent = memory.date;
-
-        memoryViewer.hidden = false;
-    });
-
-    memoryGrid.appendChild(card);
-}
-
-closeViewer.addEventListener("click", function () {
-    memoryViewer.hidden = true;
-    viewerImage.src = "";
-});
-
-memoryViewer.addEventListener("click", function (event) {
-    if (event.target === memoryViewer) {
-        memoryViewer.hidden = true;
-        viewerImage.src = "";
-    }
-});
-    </script>
-
-    <script type="module" src="./app-guard.js"></script>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="active" href="./index.html"><span>⌂</span>Home</a>
+    <a href="#play"><span>✦</span>Play</a>
+    <a href="#today"><span>✎</span>Question</a>
+    <a href="#memories"><span>▧</span>Memories</a>
+  </nav>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
