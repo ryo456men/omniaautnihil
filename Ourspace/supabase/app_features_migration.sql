@@ -25,9 +25,9 @@ begin
   end if;
 
   return query
-    insert into public.couples (created_by)
+    insert into public.couples as created (created_by)
     values (current_user_id)
-    returning id, public.couples.invite_code;
+    returning created.id, created.invite_code;
 end;
 $$;
 
