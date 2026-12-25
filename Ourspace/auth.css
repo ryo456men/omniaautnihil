@@ -86,3 +86,7 @@ body{width:100%;min-width:320px;min-height:100svh;overflow-x:clip}
  .auth-card{padding:20px 24px}
  .footnote{margin:14px 0}
 }
+
+@supports(padding:max(0px)){
+ .auth-shell{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
