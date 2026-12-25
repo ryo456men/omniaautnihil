@@ -886,3 +886,28 @@ textarea,input{max-width:100%;min-width:0}
  .brand-caption{font-size:6px;letter-spacing:1.4px}
  .page-nav .nav-link-label,.bottom-nav .nav-link-label{font-size:8px}
 }
+
+
+/* Desktop-only branded sidebar; mobile keeps the original navigation */
+@media (min-width: 1100px) {
+  .topbar { min-height: 76px; padding-left: 286px; padding-right: 4vw; }
+  .topbar > .logo { display: none; }
+  .bottom-nav {
+    top: 0; bottom: 0; left: 0; width: 252px; height: 100vh;
+    min-height: 100vh; padding: 30px 18px; transform: none;
+    justify-content: flex-start; align-items: stretch; gap: 0;
+    border: 0; border-right: 1px solid #ffffff13; border-radius: 0;
+    background: linear-gradient(180deg,#11110f 0%,#0c0c0a 100%);
+    box-shadow: 12px 0 45px #0003; backdrop-filter: blur(22px);
+  }
+  .bottom-nav .nav-brand { display:flex; align-items:center; gap:12px; padding:10px 12px 27px; border-bottom:1px solid #ffffff12; }
+  .bottom-nav .nav-brand-mark { display:grid; place-items:center; width:42px; height:42px; flex:none; border:1px solid #c5b18e66; border-radius:50%; color:#eee2cc; font:500 25px 'Playfair Display',Georgia,serif; letter-spacing:-3px; padding-right:3px; }
+  .bottom-nav .nav-brand-mark span { color:var(--accent); }
+  .bottom-nav .nav-brand strong { display:block; color:#eee8dc; font:500 18px 'Playfair Display',Georgia,serif; }
+  .bottom-nav .nav-brand small { display:block; margin-top:5px; color:#777267; font-size:7px; font-weight:700; letter-spacing:1.7px; }
+  .bottom-nav .nav-section-label { margin:27px 12px 11px; color:#706b61; font-size:8px; font-weight:700; letter-spacing:2px; }
+  .bottom-nav a { display:flex; min-width:0; min-height:48px; flex-direction:row; align-items:center; justify-content:flex-start; gap:14px; padding:10px 13px; border:1px solid transparent; border-radius:6px; color:#969084; font-size:11px; }
+  .bottom-nav a span { display:grid; place-items:center; width:22px; font-size:18px; }
+  .bottom-nav a.active { border-color:#c5b18e20; color:#f1e7d5; background:linear-gradient(90deg,#c5b18e18,#c5b18e06); }
+  .bottom-nav a:hover { color:#eee5d5; background:#ffffff06; }
+}
