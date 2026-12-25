@@ -911,3 +911,45 @@ textarea,input{max-width:100%;min-width:0}
   .bottom-nav a.active { border-color:#c5b18e20; color:#f1e7d5; background:linear-gradient(90deg,#c5b18e18,#c5b18e06); }
   .bottom-nav a:hover { color:#eee5d5; background:#ffffff06; }
 }
+
+
+/* Screen-fit refinements: tablet and mobile only. Desktop navigation is intentionally untouched. */
+@media (min-width: 701px) and (max-width: 1099px) {
+  body { padding-bottom: 104px; }
+  .topbar { padding-left: 24px; padding-right: 24px; }
+  main { width: min(calc(100% - 64px), 980px); margin-inline: auto; }
+  .hero { min-height: clamp(360px, 48vw, 470px); padding: clamp(38px, 6vw, 68px); }
+  .hero h1 { font-size: clamp(54px, 7vw, 76px); }
+  .today-section, .play-section { min-width: 0; }
+  .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .activity-card { min-width: 0; }
+  .question-footer { flex-wrap: wrap; gap: 14px; }
+  .question-footer > span { min-width: 0; }
+  .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .topbar { width: 100%; }
+  .top-actions { flex: 1; justify-content: flex-end; }
+  .couple-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  main { max-width: 100%; }
+  .hero, .question-card, .activity-card, .memory-form { min-width: 0; }
+  .question-card textarea { width: 100%; min-height: 112px; }
+  .question-footer { min-width: 0; }
+  .question-footer > span { max-width: 100%; }
+  .activity-grid { grid-template-columns: minmax(0, 1fr); }
+  .memory-section-head, .section-heading { min-width: 0; }
+  .memory-grid { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memory-empty { grid-column: 1 / -1; }
+  .memory-item img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 420px) {
+  .topbar { align-items: center; }
+  .logo { max-width: 38vw; overflow: hidden; }
+  .couple-label { max-width: 26vw; }
+  .signout { flex: none; }
+  .hero { width: 100%; }
+  .question-top { align-items: flex-start; }
+  .question-number { white-space: nowrap; }
+  .answer-actions { grid-template-columns: minmax(0, 1fr); }
+  .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
