@@ -77,6 +77,34 @@ $("profile-form").addEventListener("submit",async ev=>{
  }catch(error){setStatus("settings-status",error.message||"Couldn't update your profile.",true);}
  finally{button.disabled=false;}
 });
+$("delete-account").addEventListener("click",async()=>{
+ const confirmation=prompt("This permanently deletes your Ourspace account and your own content. Type DELETE to continue.");
+ if(confirmation!=="DELETE")return;
+ const button=$("delete-account");button.disabled=true;button.textContent="Deleting account...";
+ setStatus("delete-account-status","Removing your uploaded photos and account data...");
+ try{
+  const avatarPath=ctx.own?.avatar_path;
+  if(avatarPath){
+   const removed=await supabase.storage.from("ourspace-avatars").remove([avatarPath]);
+   if(removed.error)throw removed.error;
+  }
+  const memoryFolder=ctx.coupleId+"/"+ctx.user.id;
+  const memoryList=await supabase.storage.from("ourspace-memories").list(memoryFolder,{limit:1000});
+  if(memoryList.error)throw memoryList.error;
+  const memoryPaths=(memoryList.data||[]).filter(item=>item.name).map(item=>memoryFolder+"/"+item.name);
+  if(memoryPaths.length){
+   const removed=await supabase.storage.from("ourspace-memories").remove(memoryPaths);
+   if(removed.error)throw removed.error;
+  }
+  const {error}=await supabase.rpc("delete_my_account");
+  if(error)throw error;
+  await supabase.auth.signOut();
+  location.replace("./auth.html");
+ }catch(error){
+  button.disabled=false;button.textContent="Delete my account";
+  setStatus("delete-account-status",error.message||"Account deletion failed. Nothing further was deleted.",true);
+ }
+});
 $("settings-signout").addEventListener("click",async()=>{
  const button=$("settings-signout");button.disabled=true;
  const {error}=await supabase.auth.signOut();
