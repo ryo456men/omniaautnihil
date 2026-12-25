@@ -685,3 +685,13 @@ button:hover { border-color: var(--accent-bright); background: var(--accent-brig
   main { width: calc(100% - 28px); }
   .topbar { min-height: 62px; }
 }
+
+/* Dedicated feature-page navigation and linked activity cards */
+.activity-card { display:block; color:inherit; text-decoration:none; }
+.bottom-nav { width:min(760px,calc(100% - 24px)); }
+.bottom-nav a { min-width:0; flex:1; }
+@media (max-width:700px) {
+  .bottom-nav { width:calc(100% - 18px); padding:9px 4px; }
+  .bottom-nav a { padding:3px 2px; font-size:8px; }
+  .bottom-nav a span { font-size:15px; }
+}
