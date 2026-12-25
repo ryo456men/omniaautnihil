@@ -48,3 +48,41 @@ input { border-radius: 5px; }
   .wordmark { margin-bottom: 27px; }
   .auth-card { padding: 24px 20px; }
 }
+
+/* Responsive authentication and pairing screens */
+html{width:100%;overflow-x:clip}
+body{width:100%;min-width:320px;min-height:100svh;overflow-x:clip}
+.auth-shell{width:min(100% - 32px,560px);padding-top:clamp(22px,6vh,48px)}
+.auth-card{min-width:0}
+.auth-card h1{font-size:clamp(32px,7vw,48px);overflow-wrap:break-word}
+.auth-card form,.auth-card section{min-width:0}
+.auth-card input{display:block;width:100%;min-width:0;max-width:100%;font-size:16px}
+.auth-card button{min-height:44px}
+.invite-code{max-width:100%;overflow-wrap:anywhere;font-size:clamp(20px,6vw,28px);letter-spacing:clamp(2px,1vw,5px)}
+.status{overflow-wrap:anywhere}
+@media(max-width:480px){
+ .auth-shell{width:calc(100% - 28px);padding-top:24px}
+ .wordmark{margin-bottom:24px}
+ .auth-card{padding:clamp(20px,6vw,26px) clamp(16px,5vw,22px);border-radius:7px}
+ .auth-card h1{font-size:clamp(31px,8.5vw,40px);line-height:1.12;letter-spacing:-.8px}
+ .intro{font-size:13px;line-height:1.7}
+ .tabs{gap:5px;margin-bottom:20px}
+ .tab{min-height:42px;padding:10px 7px;font-size:12px}
+ label{font-size:11px}
+ input{padding:13px 12px}
+ .primary,.secondary{margin-top:14px;padding:13px 12px;font-size:13px}
+ .invite-code{padding:15px 10px}
+ .footnote{font-size:11px;line-height:1.6}
+}
+@media(max-width:350px){
+ .auth-shell{width:calc(100% - 22px)}
+ .auth-card{padding:19px 15px}
+ .auth-card h1{font-size:30px}
+ .eyebrow{font-size:8px;letter-spacing:1.7px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .auth-shell{padding-top:14px}
+ .wordmark{margin-bottom:16px}
+ .auth-card{padding:20px 24px}
+ .footnote{margin:14px 0}
+}
