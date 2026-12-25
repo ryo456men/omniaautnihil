@@ -366,3 +366,17 @@ body{width:100%;min-width:320px;min-height:100svh;overflow-x:clip;padding-bottom
  .brand-caption{font-size:6px;letter-spacing:1.4px}
  .page-nav .nav-link-label,.bottom-nav .nav-link-label{font-size:8px}
 }
+
+
+/* Desktop brand belongs to the sidebar; retain the compact topbar on mobile */
+@media (min-width: 1100px) {
+  .page-topbar { min-height:64px; padding-left:286px; padding-right:4vw; }
+  .page-topbar > .page-logo { display:none; }
+  .page-nav { top:0; bottom:0; left:0; width:252px; height:100vh; min-height:100vh; padding:30px 18px; transform:none; justify-content:flex-start; gap:0; border:0; border-right:1px solid #ffffff13; border-radius:0; background:linear-gradient(180deg,#11110f 0%,#0c0c0a 100%); box-shadow:12px 0 45px #0003; }
+  .page-nav .nav-brand { padding:10px 12px 27px; }
+  .page-nav .nav-brand-mark { width:42px; height:42px; }
+  .page-nav .nav-section-label { margin-top:27px; }
+  .page-nav .nav-links { gap:6px; }
+  .page-nav .nav-links a { min-height:48px; }
+  .page-nav .nav-footer { margin-top:auto; }
+}
