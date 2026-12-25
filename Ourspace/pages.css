@@ -380,3 +380,35 @@ body{width:100%;min-width:320px;min-height:100svh;overflow-x:clip;padding-bottom
   .page-nav .nav-links a { min-height:48px; }
   .page-nav .nav-footer { margin-top:auto; }
 }
+
+
+/* Screen-fit refinements: tablet and mobile only. Desktop sidebar remains unchanged. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  body { padding-bottom: 108px; }
+  .page-topbar { padding-left: 28px; padding-right: 28px; }
+  .page-main { width: min(calc(100% - 64px), 980px); margin-inline: auto; }
+  .page-title { font-size: clamp(48px, 6vw, 68px); }
+  .page-intro { max-width: 680px; }
+  .page-panel { min-width: 0; }
+  .page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .memory-upload-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+}
+@media (max-width: 760px) {
+  .page-topbar { width: 100%; }
+  .page-top-actions { flex: 1; justify-content: flex-end; min-width: 0; }
+  .page-couple { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .page-main { max-width: 100%; min-width: 0; }
+  .page-main > *, .page-panel, .page-grid, .memory-upload-layout { min-width: 0; }
+  .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-panel img, .memory-preview img { max-width: 100%; }
+  .page-actions { flex-wrap: wrap; }
+  .entry-card, .entry-body, .settings-value, .memory-file-name { overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  .page-topbar { gap: 5px; }
+  .page-couple { max-width: 25vw; }
+  .page-signout { flex: none; }
+  .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-panel { padding: 15px; }
+  .memory-edit-dialog { width: 100%; }
+}
