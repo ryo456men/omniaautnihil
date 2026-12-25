@@ -1,1 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080807"><title>Ourspace · Memory vault</title><link rel="stylesheet" href="./pages.css"></head><body><header class="page-topbar" data-page-header></header><main class="page-main"><p class="page-kicker">PIECES OF YOUR STORY</p><h1 class="page-title">The memory<br><em>vault.</em></h1><p class="page-intro">Photographs and little captions, kept in one private place for the two of you.</p><section class="page-panel"><h2>Keep a moment.</h2><form id="memory-form"><label class="page-field" for="memory-file">Photo · JPEG, PNG, WebP or GIF · max 5 MB</label><input class="page-input" type="file" id="memory-file" accept="image/jpeg,image/png,image/webp,image/gif" required><label class="page-field" for="memory-caption">Caption</label><input class="page-input" id="memory-caption" maxlength="100" required placeholder="That day we..."><label class="page-field" for="memory-date">When was it?</label><input class="page-input" id="memory-date" type="date" required><div class="page-actions"><button class="page-btn" id="memory-save" type="submit">Save memory</button></div><p class="page-status" id="memory-status" role="status" aria-live="polite"></p></form></section><section><p class="page-kicker">A COLLECTION OF MOMENTS</p><h2 style="font:500 30px 'Playfair Display',Georgia,serif;margin:0 0 20px">Saved memories</h2><div class="page-grid" id="memory-grid"></div></section><p class="page-status" id="page-global-status" role="status"></p></main><nav class="page-nav" data-page-nav aria-label="Main navigation"></nav><script type="module" src="./memories.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080807">
+<title>Ourspace · Memory vault</title>
+<link rel="stylesheet" href="./pages.css">
+</head>
+<body>
+<header class="page-topbar" data-page-header></header>
+<main class="page-main">
+  <p class="page-kicker">PIECES OF YOUR STORY</p>
+  <h1 class="page-title">The memory<br><em>vault.</em></h1>
+  <p class="page-intro">Little fragments of your life together. The places, the faces, the ordinary days that somehow became important.</p>
+
+  <section class="page-panel" aria-labelledby="memory-upload-heading">
+    <p class="page-kicker">SAVE THIS MOMENT</p>
+    <h2 id="memory-upload-heading">Keep a little piece.</h2>
+    <form id="memory-form">
+      <div class="memory-upload-layout">
+        <div>
+          <input class="memory-file-input" type="file" id="memory-file" accept="image/jpeg,image/png,image/webp,image/gif" required aria-label="Choose a memory photo">
+          <label class="memory-dropzone" id="memory-dropzone" for="memory-file">
+            <span class="memory-drop-icon" aria-hidden="true">↑</span>
+            <span class="memory-drop-title">Drop a moment here.</span>
+            <span class="memory-drop-hint">Drag a photo into this space, or choose one from your device.<br>JPEG, PNG, WebP or GIF · up to 5 MB</span>
+            <span class="memory-browse">CHOOSE A PHOTO</span>
+          </label>
+          <div class="memory-preview" id="memory-preview">
+            <img id="memory-preview-image" alt="Preview of the selected memory">
+            <div class="memory-preview-footer">
+              <div style="min-width:0"><div class="memory-file-name" id="memory-file-name"></div><div class="memory-file-size" id="memory-file-size"></div></div>
+              <button class="memory-remove-file" id="memory-remove-file" type="button">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div class="memory-form-fields">
+          <label class="page-field" for="memory-caption">Give it a name</label>
+          <input class="page-input" id="memory-caption" maxlength="100" required placeholder="That evening in the rain...">
+          <label class="page-field" for="memory-date">When did it happen?</label>
+          <input class="page-input" id="memory-date" type="date" required>
+          <p class="memory-upload-note"><span>✦</span> Only members of your shared space can view these memories. Your photo is stored privately.</p>
+          <div class="page-actions">
+            <button class="page-btn" id="memory-save" type="submit" disabled>Save this memory</button>
+          </div>
+          <div class="memory-progress" id="memory-progress" aria-hidden="true"><span></span></div>
+          <p class="page-status memory-status" id="memory-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="memory-gallery-heading">
+    <div class="memory-section-head">
+      <div><p class="page-kicker">A COLLECTION OF MOMENTS</p><h2 id="memory-gallery-heading" style="font:500 30px 'Playfair Display',Georgia,serif;margin:0">Saved memories</h2></div>
+      <span class="memory-count" id="memory-count">Your collection</span>
+    </div>
+    <div class="page-grid" id="memory-grid"></div>
+  </section>
+  <p class="page-status" id="page-global-status" role="status" aria-live="polite"></p>
+</main>
+<nav class="page-nav" data-page-nav aria-label="Main navigation"></nav>
+<script type="module" src="./memories.js"></script>
+</body>
+</html>
