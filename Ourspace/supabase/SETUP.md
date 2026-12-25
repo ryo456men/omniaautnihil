@@ -33,3 +33,36 @@ These are intended for browser applications when Row Level Security is correctly
 - Test with two separate accounts: each should see the same couple's content, while an unrelated third account should see none of it.
 - Free projects can pause after a week of low activity and do not include automatic database backups. Export important data periodically.
 - Memory image storage bucket and its access policies will be configured in the next implementation step.
+
+
+## 5. Apply the app-features migration
+
+After the initial `schema.sql` has been applied, run `app_features_migration.sql` in the Supabase SQL Editor. This migration:
+
+- Adds a narrowly scoped RPC for creating a couple as the signed-in user.
+- Creates a private `ourspace-memories` Storage bucket with a 5 MB image limit.
+- Adds Storage policies that restrict image reads to couple members and uploads/deletes to the uploading member.
+- Adds daily-answer and memory tables to the Realtime publication.
+
+The migration is designed to be safe to re-run. Do not put a Supabase secret/service-role key in the browser.
+
+## 6. Configure local authentication redirects
+
+The app uses a relative redirect to its own `auth.html` page. For local development, add the exact URL matching the address in your browser to **Authentication -> URL Configuration -> Redirect URLs**, for example:
+
+- `http://127.0.0.1:5500/Ourspace/auth.html`
+- `http://localhost:5500/Ourspace/auth.html`
+
+Keep the deployed production URL in the allow-list when one exists. The Site URL should be the actual deployed app URL, not a directory listing.
+
+## 7. Verify before launch
+
+Use two separate confirmed accounts. Confirm that:
+- An account can create only one couple.
+- A second account can join using the invite code.
+- A third account cannot read either member's profiles, answers, memories, or image objects.
+- An account cannot upload an image into another couple's folder or delete another member's image.
+- Daily answers persist after reload and appear to the partner.
+- Memories persist after reload and are visible to both members.
+- Signing out and opening the dashboard URL redirects to the sign-in page.
+- Invalid, expired, and already-used invite codes show a useful error.
