@@ -288,6 +288,29 @@ $("memoryViewer").addEventListener("click", (event) => { if (event.target === $(
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("memoryViewer").hidden) closeMemoryViewer(); });
 $("dashboard-signout").addEventListener("click", signOut);
 
+function setupSidebarToggle() {
+  const nav = document.querySelector(".bottom-nav");
+  const toggle = nav?.querySelector(".sidebar-toggle");
+  if (!nav || !toggle) return;
+  let collapsed = false;
+  try { collapsed = localStorage.getItem("ourspace-sidebar-collapsed") === "true"; } catch {}
+  document.body.classList.toggle("sidebar-collapsed", collapsed);
+  const sync = () => {
+    const isCollapsed = document.body.classList.contains("sidebar-collapsed");
+    toggle.setAttribute("aria-expanded", String(!isCollapsed));
+    toggle.setAttribute("aria-label", isCollapsed ? "Expand sidebar" : "Collapse sidebar");
+    toggle.title = isCollapsed ? "Expand sidebar" : "Collapse sidebar";
+    toggle.querySelector("span").textContent = isCollapsed ? "›" : "‹";
+  };
+  sync();
+  toggle.addEventListener("click", () => {
+    document.body.classList.toggle("sidebar-collapsed");
+    try { localStorage.setItem("ourspace-sidebar-collapsed", String(document.body.classList.contains("sidebar-collapsed"))); } catch {}
+    sync();
+  });
+}
+setupSidebarToggle();
+
 try {
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
