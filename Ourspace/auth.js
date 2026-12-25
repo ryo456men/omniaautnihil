@@ -36,6 +36,7 @@ async function loadPairingState() {
   const { data, error } = await supabase
     .from("couple_members").select("couple_id").eq("user_id", currentUser.id).maybeSingle();
   if (error) throw error;
+  message(""); // Clear stale auth errors once the signed-in session is verified.
   if (data?.couple_id) {
     window.location.replace("./index.html");
     return true;
