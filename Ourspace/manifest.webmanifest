@@ -1,0 +1,28 @@
+{
+  "id": "./auth.html",
+  "name": "Ourspace",
+  "short_name": "our.space",
+  "description": "A private shared space for conversations, memories and everyday moments.",
+  "lang": "en",
+  "start_url": "./auth.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090809",
+  "theme_color": "#090809",
+  "categories": ["lifestyle", "social"],
+  "icons": [
+    {
+      "src": "./icons/ourspace.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/ourspace.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
