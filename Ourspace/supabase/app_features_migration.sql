@@ -34,6 +34,11 @@ $$;
 revoke all on function public.create_couple_for_current_user() from public;
 grant execute on function public.create_couple_for_current_user() to authenticated;
 
+-- Only the SECURITY DEFINER RPC may create couples. This prevents clients
+-- from bypassing the one-couple-per-account check with direct table inserts.
+drop policy if exists "Signed-in users can create a couple" on public.couples;
+revoke insert on public.couples from authenticated;
+
 -- Private image bucket. Object paths must be:
 -- <couple UUID>/<uploader UUID>/<random filename>
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
