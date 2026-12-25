@@ -193,10 +193,8 @@ create policy "Members can view their couple"
 on public.couples for select to authenticated
 using (public.is_couple_member(id));
 
-drop policy if exists "Signed-in users can create a couple" on public.couples;
-create policy "Signed-in users can create a couple"
-on public.couples for insert to authenticated
-with check (created_by = (select auth.uid()));
+-- Couple creation is granted only through create_couple_for_current_user()
+-- in app_features_migration.sql, after it validates membership.
 
 -- Membership is readable by the two members. Mutations go through trusted functions.
 drop policy if exists "Members can view couple membership" on public.couple_members;
@@ -268,7 +266,7 @@ using (author_id = (select auth.uid()) and public.is_couple_member(couple_id));
 
 -- Grant only the table operations the browser app needs.
 grant select, insert, update on public.profiles to authenticated;
-grant select, insert on public.couples to authenticated;
+grant select on public.couples to authenticated;
 grant select on public.couple_members to authenticated;
 grant select, insert, update, delete on public.diary_entries to authenticated;
 grant select, insert, update on public.question_answers to authenticated;
