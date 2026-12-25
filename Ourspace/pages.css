@@ -245,3 +245,72 @@ body{width:100%;min-width:320px;min-height:100svh;overflow-x:clip;padding-bottom
  .page-main{padding-top:24px}
  .memory-edit-dialog{max-height:calc(100svh - 18px)}
 }
+
+
+/* Desktop application layout: rail navigation and real content columns */
+@media (min-width: 1100px) {
+  body { padding-bottom: 32px; }
+  .page-topbar { padding-left: 286px; padding-right: 4vw; }
+  .page-main {
+    width: min(calc(100% - 350px), 1480px);
+    margin: 0 4vw 0 310px;
+    padding: 54px 0 44px;
+  }
+  .page-title { font-size: clamp(58px, 5vw, 82px); }
+  .page-intro { max-width: 720px; font-size: 14px; }
+  .page-panel { padding: clamp(28px, 2.6vw, 42px); }
+  .page-nav {
+    top: 50%; bottom: auto; left: 24px; width: 220px;
+    flex-direction: column; align-items: stretch; justify-content: center;
+    gap: 7px; padding: 18px 12px; transform: translateY(-50%);
+    border-radius: 8px; background: #11110ff5;
+  }
+  .page-nav a {
+    min-height: 48px; min-width: 0; flex: none; flex-direction: row;
+    justify-content: flex-start; gap: 14px; padding: 10px 13px;
+    border-radius: 5px; font-size: 11px;
+  }
+  .page-nav a span { width: 20px; font-size: 18px; text-align: center; }
+  .page-nav a.active { background: #c5b18e14; }
+  .page-main:has(.diary-editor) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr); column-gap: clamp(28px, 3vw, 52px); align-items: start; }
+  .page-main:has(.diary-editor) > .page-kicker,
+  .page-main:has(.diary-editor) > .page-title,
+  .page-main:has(.diary-editor) > .page-intro,
+  .page-main:has(.diary-editor) > #page-global-status { grid-column: 1 / -1; }
+  .page-main:has(.diary-editor) .diary-editor { grid-column: 1; margin: 0; }
+  .page-main:has(.diary-editor) .diary-archive { grid-column: 2; grid-row: 4 / span 2; margin-top: 0; }
+  .page-main:has(.diary-editor) .diary-editor:before { left: 32px; }
+  .page-main:has(#memory-form) { display: grid; grid-template-columns: minmax(420px, .9fr) minmax(0, 1.1fr); column-gap: clamp(28px, 3vw, 52px); align-items: start; }
+  .page-main:has(#memory-form) > .page-kicker,
+  .page-main:has(#memory-form) > .page-title,
+  .page-main:has(#memory-form) > .page-intro,
+  .page-main:has(#memory-form) > #page-global-status { grid-column: 1 / -1; }
+  .page-main:has(#memory-form) > section:first-of-type { grid-column: 1; margin-top: 0; }
+  .page-main:has(#memory-form) > section[aria-labelledby="memory-gallery-heading"] { grid-column: 2; grid-row: 4 / span 2; margin-top: 0; }
+  .page-main:has(#memory-form) .memory-upload-layout { grid-template-columns: 1fr; }
+  .page-main:has(#memory-form) .memory-dropzone,
+  .page-main:has(#memory-form) .memory-preview,
+  .page-main:has(#memory-form) .memory-preview img { min-height: 240px; height: 240px; }
+  .page-main:has(#memory-form) .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-main:has(.play-stage) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 24px 36px; align-items: start; }
+  .page-main:has(.play-stage) > .page-kicker,
+  .page-main:has(.play-stage) > .page-title,
+  .page-main:has(.play-stage) > .page-intro,
+  .page-main:has(.play-stage) > #page-global-status { grid-column: 1 / -1; }
+  .page-main:has(.play-stage) .play-stage { grid-column: 1; min-height: 440px; margin: 0; }
+  .page-main:has(.play-stage) .play-stage + .page-panel { grid-column: 2; align-self: stretch; margin: 0; }
+  .page-main:has(.play-stage) > .page-muted { grid-column: 2; }
+  .page-main:has(.settings-profile) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+  .page-main:has(.settings-profile) > .page-kicker,
+  .page-main:has(.settings-profile) > .page-title,
+  .page-main:has(.settings-profile) > .page-intro,
+  .page-main:has(.settings-profile) > #page-global-status { grid-column: 1 / -1; }
+  .page-main:has(.settings-profile) > .page-panel { width: 100%; margin: 0 0 24px; }
+  .page-main:has(.settings-profile) > .page-panel:last-of-type { grid-column: 1 / -1; }
+}
+@media (min-width: 701px) and (max-width: 1099px) {
+  .page-main { width: calc(100% - 64px); }
+  .page-nav { width: min(720px, calc(100% - 48px)); }
+  .page-panel { padding: clamp(22px, 3vw, 32px); }
+  .page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
