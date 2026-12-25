@@ -69,6 +69,7 @@ async function loadAnswers() {
   const own = (data || []).find((answer) => answer.user_id === user.id);
   const partner = (data || []).find((answer) => answer.user_id !== user.id);
   $("sharedAnswer").value = own?.answer || "";
+  $("clearAnswer").hidden = !own;
   const partnerPanel = $("partner-answer");
   partnerPanel.replaceChildren();
   if (partner) {
@@ -82,6 +83,24 @@ async function loadAnswers() {
     partnerPanel.hidden = true;
   }
   setStatus($("saveMessage"), own ? "Your answer is saved. You can update it anytime today." : "Your answer is private to your shared space.");
+}
+
+async function clearAnswer() {
+  const button = $("clearAnswer");
+  if (!confirm("Delete your answer for today? Your partner will no longer see it.")) return;
+  button.disabled = true;
+  try {
+    const { error } = await supabase.from("question_answers").delete()
+      .eq("couple_id", coupleId).eq("question_date", localDateString()).eq("user_id", user.id);
+    if (error) throw error;
+    $("sharedAnswer").value = "";
+    await loadAnswers();
+    setStatus($("saveMessage"), "Your answer has been deleted.");
+  } catch (error) {
+    setStatus($("saveMessage"), error.message || "Could not delete your answer.", true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function saveAnswer() {
@@ -260,6 +279,7 @@ function subscribeToChanges() {
 }
 
 $("saveAnswer").addEventListener("click", saveAnswer);
+$("clearAnswer").addEventListener("click", clearAnswer);
 $("addMemoryBtn").addEventListener("click", () => { $("memoryForm").hidden = !$("memoryForm").hidden; });
 $("cancelMemoryBtn").addEventListener("click", () => { $("memoryForm").reset(); $("memoryForm").hidden = true; setStatus($("memoryMessage"), ""); });
 $("memoryForm").addEventListener("submit", saveMemory);
