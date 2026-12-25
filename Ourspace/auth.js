@@ -112,6 +112,27 @@ $("create-space").addEventListener("click", async () => {
     showPanel("invite");
     message("Your space has been created.");
   } catch (error) {
+    // A network interruption can hide a successful RPC response. Recover the
+    // created space from membership rather than encouraging a duplicate retry.
+    try {
+      const { data: membership } = await supabase.from("couple_members")
+        .select("couple_id").eq("user_id", currentUser.id).maybeSingle();
+      if (membership?.couple_id) {
+        const { data: couple } = await supabase.from("couples")
+          .select("invite_code").eq("id", membership.couple_id).single();
+        if (couple?.invite_code) {
+          currentInviteCode = couple.invite_code;
+          $("invite-value").textContent = currentInviteCode;
+          showPanel("invite");
+          message("Your space was created. Here's the invite code.");
+          return;
+        }
+        window.location.replace("./index.html");
+        return;
+      }
+    } catch (recoveryError) {
+      console.error("Could not recover couple creation result:", recoveryError);
+    }
     message(error.message || "Couldn't create your space.", true);
   } finally {
     button.disabled = false;
@@ -130,6 +151,18 @@ $("join-space").addEventListener("click", async () => {
     message("You've joined the space. Welcome in.");
     window.location.replace("./index.html");
   } catch (error) {
+    // If the join committed but its response was lost, membership is the
+    // authoritative result. Do not leave the user stuck on the pairing screen.
+    try {
+      const { data: membership } = await supabase.from("couple_members")
+        .select("couple_id").eq("user_id", currentUser.id).maybeSingle();
+      if (membership?.couple_id) {
+        window.location.replace("./index.html");
+        return;
+      }
+    } catch (recoveryError) {
+      console.error("Could not recover invite join result:", recoveryError);
+    }
     message(error.message || "Couldn't join that space.", true);
   } finally {
     button.disabled = false;
