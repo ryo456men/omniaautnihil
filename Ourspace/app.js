@@ -1,0 +1,275 @@
+import { supabase } from "./supabase-client.js";
+
+const $ = (id) => document.getElementById(id);
+const BUCKET = "ourspace-memories";
+const QUESTION = "What's one ordinary moment with me that you wish you could experience again?";
+let user = null;
+let coupleId = null;
+let realtimeChannel = null;
+let memoryRecords = [];
+
+function localDateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+function setStatus(element, text, isError = false) {
+  element.textContent = text;
+  element.style.color = isError ? "#e59b9b" : "";
+}
+function makeId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((value) => value.toString(16).padStart(2, "0")).join("");
+}
+function safeText(value) {
+  return typeof value === "string" ? value : "";
+}
+function extensionFor(file) {
+  return ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" })[file.type] || null;
+}
+
+async function getMembership() {
+  const { data, error } = await supabase.from("couple_members")
+    .select("couple_id").eq("user_id", user.id).maybeSingle();
+  if (error) throw error;
+  if (!data?.couple_id) {
+    window.location.replace("./auth.html");
+    return null;
+  }
+  return data.couple_id;
+}
+
+async function loadHeader() {
+  const { data: members, error } = await supabase.from("couple_members")
+    .select("user_id").eq("couple_id", coupleId);
+  if (error) throw error;
+  const ids = (members || []).map((member) => member.user_id);
+  const { data: profiles, error: profileError } = await supabase.from("profiles")
+    .select("id, display_name").in("id", ids);
+  if (profileError) throw profileError;
+  const own = (profiles || []).find((profile) => profile.id === user.id);
+  const partner = (profiles || []).find((profile) => profile.id !== user.id);
+  $("couple-label").textContent = partner?.display_name
+    ? `${own?.display_name || "You"} + ${partner.display_name}`
+    : own?.display_name || "Your space";
+}
+
+async function loadAnswers() {
+  const today = localDateString();
+  $("today-date").textContent = new Date().toLocaleDateString(undefined, {
+    weekday: "long", month: "long", day: "numeric"
+  });
+  const { data, error } = await supabase.from("question_answers")
+    .select("id, user_id, answer, updated_at")
+    .eq("couple_id", coupleId).eq("question_date", today);
+  if (error) throw error;
+  const own = (data || []).find((answer) => answer.user_id === user.id);
+  const partner = (data || []).find((answer) => answer.user_id !== user.id);
+  $("sharedAnswer").value = own?.answer || "";
+  const partnerPanel = $("partner-answer");
+  partnerPanel.replaceChildren();
+  if (partner) {
+    const heading = document.createElement("h4");
+    heading.textContent = "Your person's answer";
+    const body = document.createElement("p");
+    body.textContent = partner.answer;
+    partnerPanel.append(heading, body);
+    partnerPanel.hidden = false;
+  } else {
+    partnerPanel.hidden = true;
+  }
+  setStatus($("saveMessage"), own ? "Your answer is saved. You can update it anytime today." : "Your answer is private to your shared space.");
+}
+
+async function saveAnswer() {
+  const button = $("saveAnswer");
+  const answer = $("sharedAnswer").value.trim();
+  if (!answer) return setStatus($("saveMessage"), "Write something first.", true);
+  if (answer.length > 3000) return setStatus($("saveMessage"), "Keep your answer under 3,000 characters.", true);
+  button.disabled = true;
+  try {
+    const { error } = await supabase.from("question_answers").upsert({
+      couple_id: coupleId,
+      question_date: localDateString(),
+      prompt: QUESTION,
+      user_id: user.id,
+      answer
+    }, { onConflict: "couple_id,question_date,user_id" });
+    if (error) throw error;
+    setStatus($("saveMessage"), "Saved. Your person can see it now.");
+    await loadAnswers();
+  } catch (error) {
+    setStatus($("saveMessage"), error.message || "Couldn't save your answer.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function clearMemoryGrid() {
+  $("memoryGrid").replaceChildren();
+}
+async function renderMemories() {
+  const { data, error } = await supabase.from("memories")
+    .select("id, author_id, caption, memory_date, image_path")
+    .eq("couple_id", coupleId).order("memory_date", { ascending: false });
+  if (error) throw error;
+  memoryRecords = data || [];
+  clearMemoryGrid();
+  if (!memoryRecords.length) {
+    const empty = document.createElement("div");
+    empty.className = "memory-empty";
+    const symbol = document.createElement("span");
+    symbol.textContent = "✦";
+    const title = document.createElement("h3");
+    title.textContent = "Your story starts here.";
+    const description = document.createElement("p");
+    description.textContent = "Add a photo and give that moment a place to live.";
+    empty.append(symbol, title, description);
+    $("memoryGrid").append(empty);
+    return;
+  }
+
+  for (const memory of memoryRecords) {
+    const { data: signed, error: signedError } = await supabase.storage
+      .from(BUCKET).createSignedUrl(memory.image_path, 60 * 60);
+    if (signedError) {
+      console.error("Could not create memory image URL:", signedError.message);
+      continue;
+    }
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "memory-item";
+    card.setAttribute("aria-label", `View memory: ${memory.caption}`);
+    const image = document.createElement("img");
+    image.src = signed.signedUrl;
+    image.alt = memory.caption;
+    image.loading = "lazy";
+    const info = document.createElement("span");
+    info.className = "memory-info";
+    const title = document.createElement("strong");
+    title.textContent = memory.caption;
+    const date = document.createElement("span");
+    date.textContent = memory.memory_date;
+    info.append(title, date);
+    card.append(image, info);
+    card.addEventListener("click", () => openMemory(memory, signed.signedUrl));
+    $("memoryGrid").append(card);
+  }
+}
+function openMemory(memory, url) {
+  $("viewerImage").src = url;
+  $("viewerCaption").textContent = memory.caption;
+  $("viewerDate").textContent = memory.memory_date;
+  $("memoryViewer").hidden = false;
+  $("closeViewer").focus();
+}
+function closeMemoryViewer() {
+  $("memoryViewer").hidden = true;
+  $("viewerImage").removeAttribute("src");
+}
+
+async function saveMemory(event) {
+  event.preventDefault();
+  const button = $("saveMemoryBtn");
+  const file = $("memoryImage").files?.[0];
+  const caption = $("memoryCaption").value.trim();
+  const date = $("memoryDate").value;
+  const extension = file ? extensionFor(file) : null;
+  if (!file || !extension) return setStatus($("memoryMessage"), "Choose a JPEG, PNG, WebP or GIF image.", true);
+  if (file.size <= 0 || file.size > 5 * 1024 * 1024) return setStatus($("memoryMessage"), "Choose an image larger than 0 bytes and no bigger than 5 MB.", true);
+  if (!caption || caption.length > 100) return setStatus($("memoryMessage"), "Add a caption of 1 to 100 characters.", true);
+  if (!date || date > localDateString()) return setStatus($("memoryMessage"), "Choose a valid date that isn't in the future.", true);
+
+  button.disabled = true;
+  let uploadedPath = null;
+  try {
+    uploadedPath = `${coupleId}/${user.id}/${makeId()}.${extension}`;
+    const { error: uploadError } = await supabase.storage.from(BUCKET).upload(uploadedPath, file, {
+      contentType: file.type, upsert: false, cacheControl: "3600"
+    });
+    if (uploadError) throw uploadError;
+
+    const { error: insertError } = await supabase.from("memories").insert({
+      couple_id: coupleId,
+      author_id: user.id,
+      caption,
+      memory_date: date,
+      image_path: uploadedPath
+    });
+    if (insertError) throw insertError;
+
+    $("memoryForm").reset();
+    $("memoryForm").hidden = true;
+    setStatus($("memoryMessage"), "Memory saved.");
+    await renderMemories();
+  } catch (error) {
+    if (uploadedPath) {
+      const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([uploadedPath]);
+      if (cleanupError) console.error("Upload cleanup failed:", cleanupError.message);
+    }
+    setStatus($("memoryMessage"), error.message || "Couldn't save that memory.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function signOut() {
+  const button = $("dashboard-signout");
+  button.disabled = true;
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    window.location.replace("./auth.html");
+  } catch (error) {
+    button.disabled = false;
+    console.error("Sign out failed:", error);
+    alert("Couldn't sign out. Please try again.");
+  }
+}
+
+function subscribeToChanges() {
+  realtimeChannel = supabase.channel(`ourspace-${coupleId}`)
+    .on("postgres_changes", {
+      event: "*", schema: "public", table: "question_answers",
+      filter: `couple_id=eq.${coupleId}`
+    }, () => loadAnswers().catch((error) => console.error("Answer refresh failed:", error)))
+    .on("postgres_changes", {
+      event: "*", schema: "public", table: "memories",
+      filter: `couple_id=eq.${coupleId}`
+    }, () => renderMemories().catch((error) => console.error("Memory refresh failed:", error)))
+    .subscribe((state) => {
+      const dot = $("connection-dot");
+      dot.title = state === "SUBSCRIBED" ? "Live updates connected" : "Live updates reconnecting";
+      dot.style.backgroundColor = state === "SUBSCRIBED" ? "#7ecb9a" : "#d4a9bd";
+    });
+}
+
+$("saveAnswer").addEventListener("click", saveAnswer);
+$("addMemoryBtn").addEventListener("click", () => { $("memoryForm").hidden = !$("memoryForm").hidden; });
+$("cancelMemoryBtn").addEventListener("click", () => { $("memoryForm").reset(); $("memoryForm").hidden = true; setStatus($("memoryMessage"), ""); });
+$("memoryForm").addEventListener("submit", saveMemory);
+$("closeViewer").addEventListener("click", closeMemoryViewer);
+$("memoryViewer").addEventListener("click", (event) => { if (event.target === $("memoryViewer")) closeMemoryViewer(); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("memoryViewer").hidden) closeMemoryViewer(); });
+$("dashboard-signout").addEventListener("click", signOut);
+
+try {
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  user = data.session?.user || null;
+  if (!user) {
+    window.location.replace("./auth.html");
+  } else {
+    coupleId = await getMembership();
+    if (coupleId) {
+      await Promise.all([loadHeader(), loadAnswers(), renderMemories()]);
+      subscribeToChanges();
+    }
+  }
+} catch (error) {
+  console.error("Ourspace failed to initialize:", error);
+  document.body.insertAdjacentHTML("afterbegin", '<p class="app-error" role="alert">Ourspace could not load your shared space. Refresh the page or sign in again.</p>');
+}
