@@ -86,13 +86,15 @@ $("settings-signout").addEventListener("click",async()=>{
 try{
  ctx=await initPage("settings");
  if(ctx){
+  // Populate account and couple details before loading optional avatar metadata.
+  const name=ctx.own?.display_name||ctx.user.user_metadata?.display_name||"";
+  $("display-name").value=name;
+  $("member-you").textContent=name||"You";
+  $("member-partner").textContent=ctx.partner?.display_name||"Not joined yet";
+  $("account-email").textContent=ctx.user.email||"Unavailable";
   const {data:ownProfile,error:profileError}=await supabase.from("profiles").select("avatar_path").eq("id",ctx.user.id).maybeSingle();
   if(profileError)throw profileError;
   ctx.own={...ctx.own,...ownProfile};
-  const name=ctx.own?.display_name||ctx.user.user_metadata?.display_name||"";
-  $("display-name").value=name;$("member-you").textContent=name||"You";
-  $("member-partner").textContent=ctx.partner?.display_name||"Not joined yet";
-  $("account-email").textContent=ctx.user.email||"Unavailable";
   $("avatar-remove").hidden=!ctx.own?.avatar_path;
   await showCurrentAvatar();
  }
