@@ -32,18 +32,20 @@ function setMode(next) {
   message("");
 }
 async function loadPairingState() {
-  if (!currentUser) return;
+  if (!currentUser) throw new Error("Your session has expired. Please sign in again.");
   const { data, error } = await supabase
     .from("couple_members").select("couple_id").eq("user_id", currentUser.id).maybeSingle();
   if (error) throw error;
   if (data?.couple_id) {
     window.location.replace("./index.html");
-    return;
+    return true;
   }
   showPanel("pair");
   $("heading").innerHTML = "You're signed in.<br><em>Now find your person.</em>";
   $("intro").textContent = "Your account is ready. Create a space or join one with an invite code.";
+  return false;
 }
+
 $("signin-tab").addEventListener("click", () => setMode("signin"));
 $("signup-tab").addEventListener("click", () => setMode("signup"));
 
@@ -56,13 +58,20 @@ form.addEventListener("submit", async (event) => {
   try {
     if (mode === "signup") {
       const displayName = $("display-name").value.trim();
+      if (!displayName) throw new Error("Enter the name you'd like your partner to see.");
+      const emailRedirectTo = new URL("./auth.html", window.location.href).toString();
       const { data, error } = await supabase.auth.signUp({
-        email, password, options: { data: { display_name: displayName } }
+        email,
+        password,
+        options: {
+          data: { display_name: displayName },
+          emailRedirectTo
+        }
       });
       if (error) throw error;
       if (!data.session) {
-        message("Account created. Check your email to confirm your address, then return here and sign in.");
         setMode("signin");
+        message("Account created. Check your email, confirm your address, then sign in here.");
         return;
       }
       currentUser = data.user;
@@ -91,12 +100,14 @@ form.addEventListener("submit", async (event) => {
 
 $("create-space").addEventListener("click", async () => {
   const button = $("create-space");
+  if (!currentUser) return message("Your session has expired. Sign in again.", true);
   button.disabled = true;
   try {
-    const { data, error } = await supabase.from("couples")
-      .insert({ created_by: currentUser.id }).select("id, invite_code").single();
+    const { data, error } = await supabase.rpc("create_couple_for_current_user");
     if (error) throw error;
-    currentInviteCode = data.invite_code;
+    const created = Array.isArray(data) ? data[0] : data;
+    if (!created?.invite_code) throw new Error("The space was created, but its invite code wasn't returned. Check your spaces before trying again.");
+    currentInviteCode = created.invite_code;
     $("invite-value").textContent = currentInviteCode;
     showPanel("invite");
     message("Your space has been created.");
@@ -109,8 +120,9 @@ $("create-space").addEventListener("click", async () => {
 
 $("join-space").addEventListener("click", async () => {
   const button = $("join-space");
-  const code = $("invite-code").value.trim();
+  const code = $("invite-code").value.trim().toUpperCase();
   if (!code) return message("Enter the invite code first.", true);
+  if (!/^[A-F0-9]{10}$/.test(code)) return message("That invite code should contain 10 letters or numbers.", true);
   button.disabled = true;
   try {
     const { error } = await supabase.rpc("join_couple_by_code", { code });
@@ -125,6 +137,7 @@ $("join-space").addEventListener("click", async () => {
 });
 
 $("copy-code").addEventListener("click", async () => {
+  if (!currentInviteCode) return message("There isn't an invite code to copy yet.", true);
   try {
     await navigator.clipboard.writeText(currentInviteCode);
     message("Invite code copied.");
@@ -134,19 +147,31 @@ $("copy-code").addEventListener("click", async () => {
 });
 $("continue-home").addEventListener("click", () => window.location.replace("./index.html"));
 $("signout").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  currentUser = null;
-  showPanel("auth");
-  setMode("signin");
-  message("You've signed out.");
+  const button = $("signout");
+  button.disabled = true;
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    currentUser = null;
+    currentInviteCode = "";
+    showPanel("auth");
+    setMode("signin");
+    message("You've signed out.");
+  } catch (error) {
+    message(error.message || "Couldn't sign out. Please try again.", true);
+  } finally {
+    button.disabled = false;
+  }
 });
 
 const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-if (sessionError) message(sessionError.message, true);
-if (sessionData.session) {
+if (sessionError) {
+  showPanel("auth");
+  message(sessionError.message, true);
+} else if (sessionData.session) {
   currentUser = sessionData.session.user;
   try { await loadPairingState(); }
-  catch (error) { message(error.message || "Couldn't load your space.", true); }
+  catch (error) { showPanel("pair"); message(error.message || "Couldn't load your space.", true); }
 } else {
   showPanel("auth");
   setMode("signin");
