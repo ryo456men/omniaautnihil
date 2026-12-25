@@ -98,3 +98,24 @@ body{background:radial-gradient(ellipse at 50% -12%,#79634220,transparent 48%),l
 .settings-row{align-items:center}
 .settings-row:last-child{border-bottom:0}
 @media(max-width:700px){.entry-card{padding:20px 18px 20px 23px}.play-stage{min-height:300px}.play-stage:after{right:-10px;font-size:190px}.settings-profile{align-items:flex-start}}
+
+/* Profile photo controls and content management actions */
+.settings-avatar-wrap{position:relative;width:68px;height:68px;flex:none}
+.settings-avatar-wrap .settings-avatar{width:68px;height:68px}
+.settings-avatar-image{display:block;width:68px;height:68px;border:1px solid #c5b18e88;border-radius:50%;object-fit:cover;background:#111}
+.settings-avatar-image[hidden]{display:none}
+.avatar-controls{margin-top:24px;padding-top:19px;border-top:1px solid var(--line)}
+.avatar-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%)}
+.avatar-controls label.page-btn{display:inline-flex;align-items:center;cursor:pointer}
+.avatar-controls .page-muted{margin:0}
+.avatar-controls .page-actions{margin-top:12px}
+.memory-tile-actions{position:absolute;top:9px;right:9px;z-index:3;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.memory-edit,.memory-delete{position:static;padding:8px 10px;border:1px solid #ffffff38;border-radius:4px;color:#f0e9dc;background:#090908d9;font-size:9px}
+.memory-edit:hover,.memory-delete:hover{border-color:var(--light);color:#15130f;background:var(--light)}
+.memory-tile:hover .memory-tile-actions,.memory-tile-actions:focus-within{opacity:1}
+.memory-edit-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:#000c;backdrop-filter:blur(8px)}
+.memory-edit-backdrop[hidden]{display:none}
+.memory-edit-dialog{width:min(100%,480px);padding:28px;border:1px solid #ffffff24;border-radius:9px;background:linear-gradient(145deg,#1b1913,#10100e);box-shadow:0 28px 90px #000b}
+.memory-edit-dialog h2{margin:0 0 16px;font:500 29px 'Playfair Display',Georgia,serif}
+.memory-edit-dialog .page-actions{margin-top:22px}
+@media(max-width:700px){.memory-tile-actions{opacity:1}.settings-avatar-wrap{width:60px;height:60px}.settings-avatar-wrap .settings-avatar,.settings-avatar-image{width:60px;height:60px}.memory-edit-dialog{padding:22px}}
