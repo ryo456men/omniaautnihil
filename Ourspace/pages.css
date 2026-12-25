@@ -73,3 +73,28 @@ body{background:radial-gradient(ellipse at 50% -12%,#79634220,transparent 48%),l
 @media(max-width:760px){.page-main{padding-top:42px}.memory-upload-layout{grid-template-columns:1fr;gap:20px}.memory-dropzone,.memory-preview,.memory-preview img{min-height:230px;height:230px}.memory-section-head{margin-top:36px}}
 @media(max-width:700px){.memory-tile{aspect-ratio:4/5}.memory-tile img{height:100%;min-height:0}.memory-delete{opacity:1}.page-panel{border-radius:8px}}
 @media(prefers-reduced-motion:reduce){.memory-progress span{animation:none;width:100%}.memory-tile,.memory-tile img,.page-btn{transition:none}}
+
+/* Feature-specific polish */
+.diary-editor{max-width:760px;margin-left:auto;margin-right:auto}
+.diary-editor:before{content:"";position:absolute;top:0;left:32px;width:46px;height:1px;background:var(--accent)}
+.diary-editor .page-textarea{min-height:210px;padding:18px 17px;font-family:'Playfair Display',Georgia,serif;font-size:15px;line-height:1.9}
+.diary-editor .page-input{font-family:'Playfair Display',Georgia,serif;font-size:14px}
+.diary-archive{margin-top:52px}
+.entry-card{position:relative;padding:25px 27px 23px 31px}
+.entry-card:before{content:"";position:absolute;top:24px;bottom:24px;left:0;width:2px;background:linear-gradient(180deg,#c5b18e88,transparent)}
+.entry-meta{text-transform:uppercase;letter-spacing:1.3px}
+.entry-body{font-size:13px;line-height:2}
+.play-stage{min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(25px,6vw,55px);overflow:hidden;background:radial-gradient(ellipse at 85% 15%,#c5b18e18,transparent 45%),linear-gradient(145deg,#1b1913,#10100e 75%)}
+.play-stage:after{content:"✳";position:absolute;right:30px;bottom:-65px;color:#c5b18e0d;font-size:260px;line-height:1;pointer-events:none}
+.play-stage>*{position:relative;z-index:1}
+.game-category{letter-spacing:2.5px}
+.game-question{max-width:680px;margin:30px 0 38px;font-size:clamp(28px,4.5vw,46px);line-height:1.28;letter-spacing:-.7px}
+.game-actions{gap:12px}
+.settings-profile{display:flex;align-items:center;gap:18px}
+.settings-avatar{display:grid;width:58px;height:58px;flex:none;place-items:center;border:1px solid #c5b18e66;border-radius:50%;color:var(--light);background:#c5b18e12;font:24px 'Playfair Display',Georgia,serif}
+.settings-profile-copy{min-width:0}
+.settings-profile-copy strong{display:block;margin-bottom:5px;font:500 22px 'Playfair Display',Georgia,serif}
+.settings-profile-copy span{color:var(--muted);font-size:10px}
+.settings-row{align-items:center}
+.settings-row:last-child{border-bottom:0}
+@media(max-width:700px){.entry-card{padding:20px 18px 20px 23px}.play-stage{min-height:300px}.play-stage:after{right:-10px;font-size:190px}.settings-profile{align-items:flex-start}}
