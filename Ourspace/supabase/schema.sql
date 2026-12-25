@@ -187,7 +187,7 @@ on public.profiles for update to authenticated
 using (id = (select auth.uid()))
 with check (id = (select auth.uid()));
 
--- Couple records are readable only by their members; creator may create one.
+-- Couple records are readable only by their members. Creation is restricted to the trusted RPC in app_features_migration.sql.
 drop policy if exists "Members can view their couple" on public.couples;
 create policy "Members can view their couple"
 on public.couples for select to authenticated
