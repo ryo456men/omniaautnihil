@@ -8,3 +8,43 @@
 label{display:block;font-size:12px;color:#d9cbd2;margin:16px 0 8px}input{width:100%;border:1px solid var(--line);background:#0d0b0d;color:var(--white);padding:14px;border-radius:10px;font:inherit;outline:none}input:focus{border-color:var(--rose)}input::placeholder{color:#71656d}
 .primary,.secondary{width:100%;border-radius:10px;padding:14px 16px;font:600 14px 'DM Sans',sans-serif;cursor:pointer;margin-top:18px}.primary{border:0;background:var(--rose);color:#21171d}.secondary{border:1px solid var(--line);background:transparent;color:var(--white)}
 .status{min-height:22px;margin:18px 0 0;color:var(--rose);font-size:13px;line-height:1.5}.hidden{display:none!important}.divider{height:1px;background:var(--line);margin:24px 0}.auth-card h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;margin:0 0 8px}.or{text-align:center;color:var(--muted);font-size:10px;letter-spacing:1.6px;margin:25px 0 6px}.invite-code{font-size:28px;letter-spacing:5px;text-align:center;padding:18px;background:#0d0b0d;border:1px dashed var(--rose);border-radius:12px;margin:18px 0}.signout{border:0;background:transparent;color:var(--muted);display:block;margin:18px auto 0;cursor:pointer}.footnote{text-align:center;color:#81747c;font-size:12px;margin:24px 0}
+
+
+/* Match the dashboard's restrained charcoal and warm-stone palette */
+:root {
+  --bg: #080807;
+  --panel: #171612;
+  --panel2: #211e18;
+  --rose: #b9a98b;
+  --muted: #aaa49a;
+  --white: #f1eee8;
+  --line: #393429;
+}
+body {
+  background:
+    radial-gradient(ellipse at 15% 10%, #4b3e292c 0%, transparent 42%),
+    radial-gradient(ellipse at 90% 90%, #332a1c24 0%, transparent 36%),
+    var(--bg);
+}
+.auth-card {
+  border-color: #ffffff18;
+  border-radius: 8px;
+  background: #171612ed;
+  box-shadow: 0 28px 90px #0009, inset 0 1px #ffffff08;
+}
+.auth-card h1 em { color: #e4d8bf; }
+.tabs { border-radius: 8px; }
+.tab { border-radius: 5px; }
+input { border-radius: 5px; }
+.primary, .secondary { border-radius: 5px; }
+.primary { background: var(--rose); }
+.primary:hover { background: #e4d8bf; }
+.secondary { border-color: #4a4233; }
+.secondary:hover { border-color: #b9a98b; background: #b9a98b12; }
+.invite-code { border-color: var(--rose); border-radius: 5px; }
+:focus-visible { outline: 2px solid #e4d8bf; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .auth-shell { padding-top: 28px; }
+  .wordmark { margin-bottom: 27px; }
+  .auth-card { padding: 24px 20px; }
+}
