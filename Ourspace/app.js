@@ -100,7 +100,12 @@ async function saveAnswer() {
     }, { onConflict: "couple_id,question_date,user_id" });
     if (error) throw error;
     setStatus($("saveMessage"), "Saved. Your person can see it now.");
-    await loadAnswers();
+    try {
+      await loadAnswers();
+    } catch (refreshError) {
+      console.error("Answer saved, but refresh failed:", refreshError);
+      setStatus($("saveMessage"), "Your answer was saved, but the latest view couldn't refresh. Reload the page.", true);
+    }
   } catch (error) {
     setStatus($("saveMessage"), error.message || "Couldn't save your answer.", true);
   } finally {
@@ -185,6 +190,7 @@ async function saveMemory(event) {
 
   button.disabled = true;
   let uploadedPath = null;
+  let metadataInserted = false;
   try {
     uploadedPath = `${coupleId}/${user.id}/${makeId()}.${extension}`;
     const { error: uploadError } = await supabase.storage.from(BUCKET).upload(uploadedPath, file, {
@@ -200,13 +206,19 @@ async function saveMemory(event) {
       image_path: uploadedPath
     });
     if (insertError) throw insertError;
+    metadataInserted = true;
 
     $("memoryForm").reset();
     $("memoryForm").hidden = true;
-    setStatus($("memoryMessage"), "Memory saved.");
-    await renderMemories();
+    setStatus($("memoryListMessage"), "Memory saved.");
+    try {
+      await renderMemories();
+    } catch (refreshError) {
+      console.error("Memory saved, but refresh failed:", refreshError);
+      setStatus($("memoryListMessage"), "Memory saved, but the gallery couldn't refresh. Reload the page.", true);
+    }
   } catch (error) {
-    if (uploadedPath) {
+    if (uploadedPath && !metadataInserted) {
       const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([uploadedPath]);
       if (cleanupError) console.error("Upload cleanup failed:", cleanupError.message);
     }
