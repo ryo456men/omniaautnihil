@@ -826,7 +826,7 @@ textarea,input{max-width:100%;min-width:0}
     min-height: 48px; min-width: 0; flex-direction: row; justify-content: flex-start;
     gap: 14px; padding: 10px 13px; border-radius: 5px; font-size: 11px;
   }
-  .bottom-nav a span { width: 20px; font-size: 18px; text-align: center; }
+  .bottom-nav a .nav-icon { width: 20px; flex: none; font-size: 18px; text-align: center; }
   .bottom-nav a.active { background: #b9a98b14; }
 }
 @media (min-width: 701px) and (max-width: 1099px) {
