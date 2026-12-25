@@ -54,7 +54,303 @@ create policy "Couple members can view memory images"
 on storage.objects for select to authenticated
 using (
   bucket_id = 'ourspace-memories'
+  and cardinality(storage.foldername(name)) = 3
+  and case
+    when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
+drop policy if exists "Members can upload their own memory images" on storage.objects;
+create policy "Members can upload their own memory images"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'ourspace-memories'
+  and cardinality(storage.foldername(name)) = 3
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and case
+    when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
+drop policy if exists "Authors can delete their own memory images" on storage.objects;
+create policy "Authors can delete their own memory images"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'ourspace-memories'
+  and cardinality(storage.foldername(name)) = 3
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and case
+    when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
+-- Enable Realtime on the two tables used by the dashboard, without failing
+-- if either table is already in the publication.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'question_answers'
+  ) then
+    alter publication supabase_realtime add table public.question_answers;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'memories'
+  ) then
+    alter publication supabase_realtime add table public.memories;
+  end if;
+end;
+$$;
+
+    then public.is_couple_member(((storage.foldername(name))[1])::uuid)
+    else false
+  end
+);
+
+drop policy if exists "Members can upload their own memory images" on storage.objects;
+create policy "Members can upload their own memory images"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
   and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+drop policy if exists "Authors can delete their own memory images" on storage.objects;
+create policy "Authors can delete their own memory images"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+-- Enable Realtime on the two tables used by the dashboard, without failing
+-- if either table is already in the publication.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'question_answers'
+  ) then
+    alter publication supabase_realtime add table public.question_answers;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'memories'
+  ) then
+    alter publication supabase_realtime add table public.memories;
+  end if;
+end;
+$$;
+
+    then public.is_couple_member(((storage.foldername(name))[1])::uuid)
+    else false
+  end
+);
+
+drop policy if exists "Authors can delete their own memory images" on storage.objects;
+create policy "Authors can delete their own memory images"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+-- Enable Realtime on the two tables used by the dashboard, without failing
+-- if either table is already in the publication.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'question_answers'
+  ) then
+    alter publication supabase_realtime add table public.question_answers;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'memories'
+  ) then
+    alter publication supabase_realtime add table public.memories;
+  end if;
+end;
+$$;
+
+    then public.is_couple_member(((storage.foldername(name))[1])::uuid)
+    else false
+  end
+);
+
+drop policy if exists "Members can upload their own memory images" on storage.objects;
+create policy "Members can upload their own memory images"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+drop policy if exists "Authors can delete their own memory images" on storage.objects;
+create policy "Authors can delete their own memory images"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+-- Enable Realtime on the two tables used by the dashboard, without failing
+-- if either table is already in the publication.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'question_answers'
+  ) then
+    alter publication supabase_realtime add table public.question_answers;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'memories'
+  ) then
+    alter publication supabase_realtime add table public.memories;
+  end if;
+end;
+$$;
+
+    then public.is_couple_member(((storage.foldername(name))[1])::uuid)
+    else false
+  end
+);
+
+-- Enable Realtime on the two tables used by the dashboard, without failing
+-- if either table is already in the publication.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'question_answers'
+  ) then
+    alter publication supabase_realtime add table public.question_answers;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'memories'
+  ) then
+    alter publication supabase_realtime add table public.memories;
+  end if;
+end;
+$$;
+
+    then public.is_couple_member(((storage.foldername(name))[1])::uuid)
+    else false
+  end
+);
+
+drop policy if exists "Members can upload their own memory images" on storage.objects;
+create policy "Members can upload their own memory images"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+drop policy if exists "Authors can delete their own memory images" on storage.objects;
+create policy "Authors can delete their own memory images"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+-- Enable Realtime on the two tables used by the dashboard, without failing
+-- if either table is already in the publication.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'question_answers'
+  ) then
+    alter publication supabase_realtime add table public.question_answers;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'memories'
+  ) then
+    alter publication supabase_realtime add table public.memories;
+  end if;
+end;
+$$;
+
+    then public.is_couple_member(((storage.foldername(name))[1])::uuid)
+    else false
+  end
+);
+
+drop policy if exists "Authors can delete their own memory images" on storage.objects;
+create policy "Authors can delete their own memory images"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'ourspace-memories'
+  and (storage.foldername(name))[2] = (select auth.uid())::text
+  and public.is_couple_member(((storage.foldername(name))[1])::uuid)
+);
+
+-- Enable Realtime on the two tables used by the dashboard, without failing
+-- if either table is already in the publication.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'question_answers'
+  ) then
+    alter publication supabase_realtime add table public.question_answers;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'memories'
+  ) then
+    alter publication supabase_realtime add table public.memories;
+  end if;
+end;
+$$;
+
+    then public.is_couple_member(((storage.foldername(name))[1])::uuid)
+    else false
+  end
 );
 
 drop policy if exists "Members can upload their own memory images" on storage.objects;
