@@ -66,3 +66,15 @@ Use two separate confirmed accounts. Confirm that:
 - Memories persist after reload and are visible to both members.
 - Signing out and opening the dashboard URL redirects to the sign-in page.
 - Invalid, expired, and already-used invite codes show a useful error.
+
+
+## 8. Apply the profile and content-controls migration
+
+After the app-features migration, run `profile_and_content_controls_migration.sql` in the Supabase SQL Editor. It:
+
+- Adds the private profile-photo path to profiles and creates the private `ourspace-avatars` bucket.
+- Allows both members of a couple to view each other's profile photos, while each account can upload or delete only its own photo.
+- Allows authors to edit their own memory captions and dates.
+- Allows users to delete their own daily answers.
+
+Do not skip this migration before testing the new profile-photo, memory-edit, or daily-answer-delete controls.
