@@ -65,3 +65,48 @@ using (user_id = (select auth.uid()) and public.is_couple_member(couple_id));
 
 grant update on public.memories to authenticated;
 grant delete on public.question_answers to authenticated;
+
+
+-- Allow a signed-in user to delete only their own account.
+-- Transfer couple ownership first so deleting the creator does not cascade-delete
+-- the partner's shared space. The caller's own authored rows still cascade away.
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  current_user_id uuid := (select auth.uid());
+  partner_user_id uuid;
+begin
+  if current_user_id is null then
+    raise exception 'You must be signed in to delete your account.';
+  end if;
+
+  select cm.user_id into partner_user_id
+  from public.couple_members cm
+  where cm.couple_id = (
+    select mine.couple_id
+    from public.couple_members mine
+    where mine.user_id = current_user_id
+    limit 1
+  )
+  and cm.user_id <> current_user_id
+  limit 1;
+
+  if partner_user_id is not null then
+    update public.couples
+    set created_by = partner_user_id
+    where created_by = current_user_id;
+  end if;
+
+  delete from auth.users where id = current_user_id;
+  if not found then
+    raise exception 'The account could not be found.';
+  end if;
+end;
+$$;
+
+revoke all on function public.delete_my_account() from public;
+grant execute on function public.delete_my_account() to authenticated;
