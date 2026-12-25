@@ -57,6 +57,55 @@ async function loadHeader() {
     : own?.display_name || "Your space";
 }
 
+async function loadStreak() {
+  const { data, error } = await supabase.from("question_answers")
+    .select("question_date,user_id").eq("couple_id", coupleId)
+    .order("question_date", { ascending: false });
+  if (error) throw error;
+  const participants = new Map();
+  for (const row of data || []) {
+    if (!participants.has(row.question_date)) participants.set(row.question_date, new Set());
+    participants.get(row.question_date).add(row.user_id);
+  }
+  const completeDays = [...participants.entries()]
+    .filter(([, ids]) => ids.size >= 2).map(([date]) => date).sort();
+  const today = localDateString();
+  const yesterdayDate = new Date();
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterday = localDateString(yesterdayDate);
+  const start = completeDays.includes(today) ? today : completeDays.includes(yesterday) ? yesterday : null;
+  let current = 0;
+  if (start) {
+    let cursor = new Date(start + "T12:00:00");
+    const complete = new Set(completeDays);
+    while (complete.has(localDateString(cursor))) {
+      current++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+  }
+  let best = 0, run = 0, previous = null;
+  for (const day of completeDays) {
+    const date = new Date(day + "T12:00:00");
+    if (previous) {
+      const expected = new Date(previous + "T12:00:00");
+      expected.setDate(expected.getDate() + 1);
+      run = localDateString(expected) === day ? run + 1 : 1;
+    } else run = 1;
+    best = Math.max(best, run);
+    previous = day;
+  }
+  const todayCount = participants.get(today)?.size || 0;
+  $("streak-count").textContent = String(current);
+  $("streak-best").textContent = String(best);
+  $("streak-status").textContent = todayCount >= 2
+    ? "Both of you showed up today. Keep it going."
+    : todayCount === 1
+      ? "One answer is in. The other is still needed for today."
+      : current > 0
+        ? "Your streak is alive. Answer today's question together."
+        : "A streak begins when both of you answer on the same day.";
+}
+
 async function loadAnswers() {
   const today = localDateString();
   $("today-date").textContent = new Date().toLocaleDateString(undefined, {
@@ -83,6 +132,7 @@ async function loadAnswers() {
     partnerPanel.hidden = true;
   }
   setStatus($("saveMessage"), own ? "Your answer is saved. You can update it anytime today." : "Your answer is private to your shared space.");
+  await loadStreak();
 }
 
 async function clearAnswer() {
