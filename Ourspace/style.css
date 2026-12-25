@@ -695,3 +695,10 @@ button:hover { border-color: var(--accent-bright); background: var(--accent-brig
   .bottom-nav a { padding:3px 2px; font-size:8px; }
   .bottom-nav a span { font-size:15px; }
 }
+
+/* Daily answer management */
+.answer-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+.clear-answer-btn{border-color:#ffffff35;color:#d4cbbb;background:#ffffff08}
+.clear-answer-btn:hover{border-color:#d89b9b;color:#f0d6d6;background:#6b25251f}
+.clear-answer-btn[hidden]{display:none}
+@media(max-width:520px){.answer-actions{width:100%;justify-content:flex-start}.answer-actions button{flex:1}}
