@@ -119,3 +119,12 @@ body{background:radial-gradient(ellipse at 50% -12%,#79634220,transparent 48%),l
 .memory-edit-dialog h2{margin:0 0 16px;font:500 29px 'Playfair Display',Georgia,serif}
 .memory-edit-dialog .page-actions{margin-top:22px}
 @media(max-width:700px){.memory-tile-actions{opacity:1}.settings-avatar-wrap{width:60px;height:60px}.settings-avatar-wrap .settings-avatar,.settings-avatar-image{width:60px;height:60px}.memory-edit-dialog{padding:22px}}
+
+/* Settings avatar visibility and profile spacing fixes */
+.settings-avatar[hidden],
+.settings-avatar-image[hidden]{display:none!important}
+.settings-profile{margin-bottom:24px;gap:18px;align-items:center}
+.settings-profile-copy{min-width:0}
+#profile-form .page-field{margin-top:0}
+.settings-avatar-wrap{display:grid;place-items:center;overflow:hidden;border-radius:50%}
+.settings-avatar-wrap img,.settings-avatar-wrap .settings-avatar{grid-area:1/1}
