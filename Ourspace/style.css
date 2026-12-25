@@ -590,6 +590,9 @@ button:hover {
         font-size: 17px;
     }
 
+
+}
+
 /* MEMORY SCRAPBOOK */
 
 .add-memory-btn {
@@ -833,4 +836,28 @@ button:hover {
         padding: 15px;
     }
 }
+
+.signout{border:1px solid #ffffff20;background:transparent;color:var(--muted);padding:8px 12px;margin-left:10px}
+.signout:hover{color:var(--white)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.partner-answer{margin-top:20px;padding:18px;border:1px solid #d4a9bd33;border-radius:12px;background:#0e0c0f}
+.partner-answer h4{font-size:12px;color:var(--rose);margin-bottom:8px}
+.partner-answer p{font-size:13px;line-height:1.7;white-space:pre-wrap}
+.memory-item{border:0;padding:0;text-align:left;color:inherit;font:inherit;width:100%;min-width:0}
+.memory-info{display:flex;flex-direction:column;gap:5px}
+.memory-info strong{font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:500}
+.memory-info span{color:#d1c1cb;font-size:10px}
+.app-error{position:relative;z-index:40;padding:12px 18px;background:#4a202b;color:#fff;text-align:center;font-size:13px}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media(max-width:600px){
+  .top-actions{gap:6px}
+  .couple-label{padding:8px 10px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .signout{font-size:10px;padding:8px}
+  .memory-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .memory-item:first-child{grid-column:1/-1;grid-row:span 2}
+  .memory-form{padding:18px}
+  .add-memory-btn{padding:11px;font-size:10px}
+  .memory-viewer{padding:15px}
+  .memory-viewer img{max-width:100%}
 }
