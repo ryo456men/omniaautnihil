@@ -659,6 +659,7 @@ button:hover {
     margin-top: 12px;
 }
 
+.memory-list-message { min-height:18px; color:var(--rose); font-size:12px; margin:-10px 0 14px; }
 .memory-grid {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr;
