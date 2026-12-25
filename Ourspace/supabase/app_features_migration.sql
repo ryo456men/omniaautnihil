@@ -54,7 +54,7 @@ create policy "Couple members can view memory images"
 on storage.objects for select to authenticated
 using (
   bucket_id = 'ourspace-memories'
-  and cardinality(storage.foldername(name)) = 3
+  and cardinality(storage.foldername(name)) = 2
   and case
     when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
 
@@ -63,7 +63,7 @@ create policy "Members can upload their own memory images"
 on storage.objects for insert to authenticated
 with check (
   bucket_id = 'ourspace-memories'
-  and cardinality(storage.foldername(name)) = 3
+  and cardinality(storage.foldername(name)) = 2
   and (storage.foldername(name))[2] = (select auth.uid())::text
   and case
     when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
@@ -73,7 +73,7 @@ create policy "Authors can delete their own memory images"
 on storage.objects for delete to authenticated
 using (
   bucket_id = 'ourspace-memories'
-  and cardinality(storage.foldername(name)) = 3
+  and cardinality(storage.foldername(name)) = 2
   and (storage.foldername(name))[2] = (select auth.uid())::text
   and case
     when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
