@@ -270,7 +270,7 @@ body{width:100%;min-width:320px;min-height:100svh;overflow-x:clip;padding-bottom
     justify-content: flex-start; gap: 14px; padding: 10px 13px;
     border-radius: 5px; font-size: 11px;
   }
-  .page-nav a span { width: 20px; font-size: 18px; text-align: center; }
+  .page-nav a .nav-icon { width: 20px; flex: none; font-size: 18px; text-align: center; }
   .page-nav a.active { background: #c5b18e14; }
   .page-main:has(.diary-editor) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr); column-gap: clamp(28px, 3vw, 52px); align-items: start; }
   .page-main:has(.diary-editor) > .page-kicker,
@@ -348,7 +348,7 @@ body{width:100%;min-width:320px;min-height:100svh;overflow-x:clip;padding-bottom
  .page-nav .nav-section-label,.bottom-nav .nav-section-label{display:block}
  .page-nav .nav-footer,.bottom-nav .nav-footer{display:flex}
  .page-nav a,.bottom-nav a{width:100%;min-height:47px;flex:none;justify-content:flex-start;flex-direction:row;gap:13px;padding:0 13px;text-align:left;font-size:11px;white-space:normal}
- .page-nav a span,.bottom-nav a span{font-size:17px}
+ .page-nav a .nav-icon,.bottom-nav a .nav-icon{width:22px;flex:none;font-size:17px;text-align:center}
  .page-topbar .page-logo{display:none}
  .topbar .logo{display:none}
 }
