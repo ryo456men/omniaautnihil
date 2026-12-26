@@ -23,6 +23,7 @@ function addInstallButton() {
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .then((registration) => registration.update())
       .catch((error) => console.error("Ourspace offline shell registration failed:", error));
   });
 }
