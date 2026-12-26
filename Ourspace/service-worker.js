@@ -1,4 +1,4 @@
-const CACHE_NAME = "ourspace-shell-v1";
+const CACHE_NAME = "ourspace-shell-v2";
 const APP_SHELL = [
   "./",
   "./auth.html",
@@ -17,6 +17,7 @@ const APP_SHELL = [
   "./auth.js",
   "./app.js",
   "./page-common.js",
+  "./pwa.js",
   "./chat.js",
   "./diary.js",
   "./play.js",
@@ -68,15 +69,18 @@ self.addEventListener("fetch", (event) => {
 
   const isStaticAsset = /\.(?:css|js|svg|webmanifest)$/.test(url.pathname);
   if (isStaticAsset) {
+    // Network-first keeps deployed fixes from being trapped behind an old cached bundle.
     event.respondWith((async () => {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-      const response = await fetch(request);
-      if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(request, response.clone());
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        throw new Error("Ourspace asset unavailable offline: " + request.url);
       }
-      return response;
     })());
   }
 });
