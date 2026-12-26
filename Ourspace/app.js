@@ -338,6 +338,20 @@ $("memoryViewer").addEventListener("click", (event) => { if (event.target === $(
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("memoryViewer").hidden) closeMemoryViewer(); });
 $("dashboard-signout").addEventListener("click", signOut);
 
+function setupMoreNavigation() {
+  const nav = document.querySelector(".bottom-nav");
+  const trigger = nav?.querySelector(".nav-more-trigger");
+  const panel = nav?.querySelector(".nav-more-links");
+  if (!nav || !trigger || !panel) return;
+  const close = () => { panel.classList.remove("is-open"); trigger.setAttribute("aria-expanded", "false"); };
+  trigger.addEventListener("click", () => {
+    const open = trigger.getAttribute("aria-expanded") !== "true";
+    panel.classList.toggle("is-open", open);
+    trigger.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", event => { if (!nav.contains(event.target)) close(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+}
 function setupSidebarToggle() {
   const nav = document.querySelector(".bottom-nav");
   const toggle = nav?.querySelector(".sidebar-toggle");
@@ -360,6 +374,7 @@ function setupSidebarToggle() {
   });
 }
 setupSidebarToggle();
+setupMoreNavigation();
 
 try {
   const { data, error } = await supabase.auth.getSession();
