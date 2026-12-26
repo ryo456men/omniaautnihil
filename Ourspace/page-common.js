@@ -1,32 +1,39 @@
 import {supabase} from "./supabase-client.js";
 function setupMoreNavigation(nav){
- const trigger=nav.querySelector(".nav-more-trigger"),panel=nav.querySelector(".nav-more-links");
- if(!trigger||!panel)return;
- const home=nav.querySelector(".nav-links");
- const mobile=()=>window.matchMedia("(max-width: 1099px)").matches;
+ const trigger=nav.querySelector(".nav-more-trigger"),source=nav.querySelector(".nav-more-links");
+ if(!trigger||!source)return;
+ let menu=null;
  const close=()=>{
-  panel.classList.remove("is-open","nav-more-floating");
+  menu?.remove();menu=null;
   trigger.setAttribute("aria-expanded","false");
-  if(panel.parentElement===document.body)home.appendChild(panel);
  };
- trigger.addEventListener("click",()=>{
-  const open=trigger.getAttribute("aria-expanded")!=="true";
-  if(open&&mobile()){
-   panel.classList.add("nav-more-floating");
-   document.body.appendChild(panel);
-  }else if(!open&&panel.parentElement===document.body){
-   home.appendChild(panel);
-   panel.classList.remove("nav-more-floating");
+ const open=()=>{
+  close();
+  menu=document.createElement("div");
+  menu.id="ourspace-more-menu";
+  menu.setAttribute("role","menu");
+  menu.style.cssText="position:fixed!important;z-index:2147483000!important;right:18px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;top:auto!important;left:auto!important;width:196px!important;max-width:calc(100vw - 36px)!important;display:flex!important;flex-direction:column!important;gap:5px!important;padding:9px!important;border:1px solid rgba(197,177,142,.42)!important;border-radius:14px!important;background:rgba(20,19,16,.98)!important;box-shadow:0 16px 48px rgba(0,0,0,.75)!important;backdrop-filter:blur(18px)!important;";
+  for(const original of source.querySelectorAll("a")){
+   const link=original.cloneNode(true);
+   link.setAttribute("role","menuitem");
+   link.style.cssText="display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:46px!important;box-sizing:border-box!important;padding:10px 12px!important;border:0!important;border-radius:8px!important;color:#e2d9c9!important;background:transparent!important;font:500 12px Arial,sans-serif!important;text-decoration:none!important;";
+   const icon=link.querySelector(".nav-icon");if(icon)icon.style.cssText="display:inline-grid!important;place-items:center!important;width:22px!important;flex:none!important;font-size:17px!important;";
+   const label=link.querySelector(".nav-link-label");if(label)label.style.cssText="display:inline!important;font-size:12px!important;";
+   menu.append(link);
   }
-  panel.classList.toggle("is-open",open);
-  trigger.setAttribute("aria-expanded",String(open));
+  document.body.append(menu);
+  trigger.setAttribute("aria-expanded","true");
+ };
+ trigger.addEventListener("click",event=>{
+  event.preventDefault();event.stopPropagation();
+  if(menu)close();else open();
  });
  document.addEventListener("click",event=>{
-  if(!nav.contains(event.target)&&!panel.contains(event.target))close();
+  if(menu&&!menu.contains(event.target)&&!trigger.contains(event.target))close();
  });
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
- window.addEventListener("resize",()=>{if(!mobile())close();});
- panel.addEventListener("click",event=>{if(event.target.closest("a"))close();});
+ window.addEventListener("resize",close);
+ source.setAttribute("aria-hidden","true");
 }
 export async function initPage(active){
  const {data:s,error:se}=await supabase.auth.getSession();if(se)throw se;const user=s.session?.user;if(!user){location.replace("./auth.html");return null;}
