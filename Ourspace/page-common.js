@@ -2,10 +2,31 @@ import {supabase} from "./supabase-client.js";
 function setupMoreNavigation(nav){
  const trigger=nav.querySelector(".nav-more-trigger"),panel=nav.querySelector(".nav-more-links");
  if(!trigger||!panel)return;
- const close=()=>{panel.classList.remove("is-open");trigger.setAttribute("aria-expanded","false");};
- trigger.addEventListener("click",()=>{const open=trigger.getAttribute("aria-expanded")!=="true";panel.classList.toggle("is-open",open);trigger.setAttribute("aria-expanded",String(open));});
- document.addEventListener("click",event=>{if(!nav.contains(event.target))close();});
+ const home=nav.querySelector(".nav-links");
+ const mobile=()=>window.matchMedia("(max-width: 1099px)").matches;
+ const close=()=>{
+  panel.classList.remove("is-open","nav-more-floating");
+  trigger.setAttribute("aria-expanded","false");
+  if(panel.parentElement===document.body)home.appendChild(panel);
+ };
+ trigger.addEventListener("click",()=>{
+  const open=trigger.getAttribute("aria-expanded")!=="true";
+  if(open&&mobile()){
+   panel.classList.add("nav-more-floating");
+   document.body.appendChild(panel);
+  }else if(!open&&panel.parentElement===document.body){
+   home.appendChild(panel);
+   panel.classList.remove("nav-more-floating");
+  }
+  panel.classList.toggle("is-open",open);
+  trigger.setAttribute("aria-expanded",String(open));
+ });
+ document.addEventListener("click",event=>{
+  if(!nav.contains(event.target)&&!panel.contains(event.target))close();
+ });
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
+ window.addEventListener("resize",()=>{if(!mobile())close();});
+ panel.addEventListener("click",event=>{if(event.target.closest("a"))close();});
 }
 export async function initPage(active){
  const {data:s,error:se}=await supabase.auth.getSession();if(se)throw se;const user=s.session?.user;if(!user){location.replace("./auth.html");return null;}
