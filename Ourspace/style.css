@@ -1043,3 +1043,6 @@ textarea,input{max-width:100%;min-width:0}
 .nav-more-floating a .nav-icon{width:22px!important;font-size:17px!important}
 .nav-more-floating a .nav-link-label{font-size:12px!important}
 @media(min-width:1100px){.nav-more-floating{display:none!important}}
+
+/* Mobile More menu is rendered by JavaScript in a top-level body overlay. */
+@media(max-width:1099px){.page-nav .nav-more-links,.bottom-nav .nav-more-links{display:none!important}}
