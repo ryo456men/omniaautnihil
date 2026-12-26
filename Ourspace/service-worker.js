@@ -1,4 +1,4 @@
-const CACHE_NAME = "ourspace-shell-v3";
+const CACHE_NAME = "ourspace-shell-v2";
 const APP_SHELL = [
   "./",
   "./auth.html",
